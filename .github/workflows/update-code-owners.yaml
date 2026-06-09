@@ -1,0 +1,26 @@
+name: Code Owners File Update
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: "Name of the target repository:"
+        required: true
+        type: string
+jobs:
+  update-code-owners:
+    env:
+      SOURCE_REPOSITORY: "${{ github.repository }}"
+      TARGET_REPOSITORY: "${{ github.repository_owner }}/${{ inputs.repository }}"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the source repository
+        uses: actions/checkout@v6
+        with:
+          path: ${{ env.SOURCE_REPOSITORY }}
+      - name: Check out the target repository
+        uses: actions/checkout@v6
+        with:
+          path: ${{ env.TARGET_REPOSITORY }}
+          repository: ${{ env.TARGET_REPOSITORY }}
+      - name: Log checked out files
+        run: ls -a
